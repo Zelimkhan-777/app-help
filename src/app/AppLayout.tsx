@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { ArrowUpRight, House, Map, MessageCircle, Plus, UserRound, type LucideIcon } from 'lucide-react'
+import { useAuth } from '../features/auth/useAuth'
 
 const navItems = [
   { to: '/', label: 'Лента', Icon: House, end: true },
@@ -9,12 +10,14 @@ const navItems = [
 ]
 
 export function AppLayout() {
+  const { session } = useAuth()
+  const account = session?.user.email?.split('@')[0] ?? null
   return (
     <div className="min-h-svh bg-[#f7f8f4] pb-20 text-[#1f2925] lg:pb-0">
       <header className="sticky top-0 z-10 border-b border-[#e5e8e0]/80 bg-[#f7f8f4]/90 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between">
           <Brand />
-          <NavLink to="/auth" className="rounded-full bg-white px-4 py-2 text-sm font-medium shadow-sm ring-1 ring-[#e1e5dc]">Войти</NavLink>
+          <NavLink to={account ? '/profile' : '/auth'} className="flex items-center gap-2 rounded-full bg-white px-3 py-2 text-sm font-medium shadow-sm ring-1 ring-[#e1e5dc]"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#dcebdd] text-xs text-[#315f49]">{account?.[0]?.toUpperCase() ?? '?'}</span>{account ?? 'Войти'}</NavLink>
         </div>
       </header>
 
@@ -26,7 +29,7 @@ export function AppLayout() {
               {navItems.map((item) => <DesktopNavigationItem key={item.to} {...item} />)}
             </nav>
             <NavLink to="/posts/new" className="mt-8 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#245a42] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1e4c37] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245a42]"><Plus size={18} strokeWidth={2.5} />Создать публикацию</NavLink>
-            <NavLink to="/auth" className="mt-auto flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-[#e2e7df]"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#dcebdd]">?</span><span className="text-sm"><strong className="block">Войдите в Рядом</strong><span className="text-[#6f7b73]">Ваш профиль</span></span></NavLink>
+            <NavLink to={account ? '/profile' : '/auth'} className="mt-auto flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-[#e2e7df]"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#dcebdd]">{account?.[0]?.toUpperCase() ?? '?'}</span><span className="min-w-0 text-sm"><strong className="block truncate">{account ?? 'Войдите в Рядом'}</strong><span className="text-[#6f7b73]">{account ? 'Ваш профиль' : 'Авторизация'}</span></span></NavLink>
           </div>
         </aside>
 
