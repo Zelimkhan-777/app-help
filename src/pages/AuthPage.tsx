@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { supabase } from "../shared/api/supabase";
 import { useAuth } from "../features/auth/useAuth";
 export function AuthPage() {
@@ -8,10 +8,7 @@ export function AuthPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  if (session) {
-    navigate("/", { replace: true });
-    return null;
-  }
+  if (session) return <Navigate to="/" replace />;
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!supabase) return;
