@@ -204,12 +204,12 @@ Backend должен проверить:
 
 ```ts
 interface Profile {
-  id: string;
-  displayName: string;
-  avatarUrl: string | null;
-  bio: string | null;
+  id: string
+  displayName: string
+  avatarUrl: string | null
+  bio: string | null
 
-  createdAt: string;
+  createdAt: string
 }
 ```
 
@@ -240,39 +240,34 @@ Email публично не показывать.
 Пример структуры:
 
 ```ts
-type PostType = "need" | "offer" | "give";
+type PostType = 'need' | 'offer' | 'give'
 
-type RewardType = "free" | "paid" | "negotiable";
+type RewardType = 'free' | 'paid' | 'negotiable'
 
-type PostStatus =
-  | "active"
-  | "in_progress"
-  | "completed"
-  | "expired"
-  | "cancelled";
+type PostStatus = 'active' | 'in_progress' | 'completed' | 'expired' | 'cancelled'
 
 interface Post {
-  id: string;
-  authorId: string;
+  id: string
+  authorId: string
 
-  title: string;
-  description: string;
+  title: string
+  description: string
 
-  type: PostType;
-  category: string;
+  type: PostType
+  category: string
 
-  rewardType: RewardType;
-  rewardAmount: number | null;
+  rewardType: RewardType
+  rewardAmount: number | null
 
-  location: unknown;
+  location: unknown
 
-  publicLatitude: number;
-  publicLongitude: number;
+  publicLatitude: number
+  publicLongitude: number
 
-  createdAt: string;
-  expiresAt: string;
+  createdAt: string
+  expiresAt: string
 
-  status: PostStatus;
+  status: PostStatus
 }
 ```
 
@@ -613,14 +608,14 @@ geography(Point, 4326)
 
 ```ts
 interface Response {
-  id: string;
+  id: string
 
-  postId: string;
-  userId: string;
+  postId: string
+  userId: string
 
-  status: "pending" | "accepted" | "rejected" | "cancelled";
+  status: 'pending' | 'accepted' | 'rejected' | 'cancelled'
 
-  createdAt: string;
+  createdAt: string
 }
 ```
 
@@ -745,17 +740,17 @@ status = completed
 
 ```ts
 interface Review {
-  id: string;
+  id: string
 
-  postId: string;
+  postId: string
 
-  fromUserId: string;
-  toUserId: string;
+  fromUserId: string
+  toUserId: string
 
-  rating: 1 | 2 | 3 | 4 | 5;
-  comment: string | null;
+  rating: 1 | 2 | 3 | 4 | 5
+  comment: string | null
 
-  createdAt: string;
+  createdAt: string
 }
 ```
 

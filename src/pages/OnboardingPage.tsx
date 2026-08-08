@@ -5,9 +5,7 @@ export function OnboardingPage() {
         <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eaf2e9] text-2xl">
           👋
         </span>
-        <h1 className="mt-6 text-3xl font-semibold tracking-tight">
-          Как вас зовут?
-        </h1>
+        <h1 className="mt-6 text-3xl font-semibold tracking-tight">Как вас зовут?</h1>
         <p className="mt-2 text-[#657169]">
           Так вас будут видеть соседи. Email останется приватным.
         </p>
@@ -20,5 +18,5 @@ export function OnboardingPage() {
         </button>
       </section>
     </main>
-  );
+  )
 }
