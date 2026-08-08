@@ -7,6 +7,8 @@ import { FeedPage } from "./pages/FeedPage";
 import { MapPage } from "./pages/MapPage";
 import { OnboardingPage } from "./pages/OnboardingPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { NewPostPage } from "./pages/NewPostPage";
+import { PostPage } from "./pages/PostPage";
 
 export default function App() {
   return (
@@ -16,6 +18,8 @@ export default function App() {
         <Route path="map" element={<MapPage />} />
         <Route path="chats" element={<ChatsPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="posts/new" element={<NewPostPage />} />
+        <Route path="posts/:postId" element={<PostPage />} />
       </Route>
       <Route path="auth" element={<AuthPage />} />
       <Route path="onboarding" element={<OnboardingPage />} />
