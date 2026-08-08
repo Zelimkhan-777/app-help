@@ -1,4 +1,5 @@
 drop policy if exists "Active posts readable" on public.posts;
+drop function if exists public.nearby_active_posts(double precision, double precision, integer);
 create policy "Authors read own posts" on public.posts for select using (auth.uid() = author_id);
 
 create or replace function public.nearby_active_posts(lat double precision, lng double precision, radius_m integer default 5000)
