@@ -4,7 +4,7 @@ const filters = ["Все рядом", "Нужна помощь", "Предлаг
 
 export function FeedPage() {
   return (
-    <section className="mx-auto max-w-2xl">
+    <section className="max-w-3xl">
       <p className="text-sm font-medium text-[#4d7764]">Рядом с вами</p>
       <div className="mt-1 flex items-end justify-between gap-4">
         <div>
