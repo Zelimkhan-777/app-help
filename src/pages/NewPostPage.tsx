@@ -7,6 +7,7 @@ import {
   type RewardType,
 } from "../entities/post/model";
 import { useCreatePost } from "../entities/post/queries";
+import { uploadPostImages } from "../entities/post/api";
 export function NewPostPage() {
   const navigate = useNavigate();
   const createPost = useCreatePost();
@@ -30,7 +31,7 @@ export function NewPostPage() {
         Date.now() + Number(form.get("expires")) * 36e5,
       ).toISOString(),
     });
-    navigate(`/posts/${post.id}`); } catch (error) { setSubmitError(error instanceof Error ? error.message : 'Не удалось опубликовать задачу.') }
+    await uploadPostImages(post.id, photos); navigate(`/posts/${post.id}`); } catch (error) { setSubmitError(error instanceof Error ? error.message : 'Не удалось опубликовать задачу.') }
   };
   return (
     <section className="mx-auto max-w-2xl">
