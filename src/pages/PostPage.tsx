@@ -2,6 +2,7 @@ import { Clock3, MapPin, Tag } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { typeLabels } from "../entities/post/model";
 import { usePost, useUpdatePost } from "../entities/post/queries";
+import { ResponsePanel } from "../features/respond-to-post/ResponsePanel";
 export function PostPage() {
   const { postId = "" } = useParams();
   const { data: post, isLoading } = usePost(postId);
@@ -75,11 +76,8 @@ export function PostPage() {
               ? "Задача завершена"
               : "Завершить задачу"}
           </button>
-        ) : (
-          <button className="mt-6 w-full rounded-xl bg-[#245a42] py-3.5 font-semibold text-white">
-            Откликнуться
-          </button>
-        )}
+        ) : null}
+        <ResponsePanel postId={post.id} isAuthor={post.authorName === "Вы"} />
       </article>
     </section>
   );
