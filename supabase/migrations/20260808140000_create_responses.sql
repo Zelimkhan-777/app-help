@@ -8,13 +8,17 @@ create policy "Users create own pending response" on public.responses for insert
 create policy "Responders cancel own response" on public.responses for update using (auth.uid() = user_id) with check (auth.uid() = user_id and status = 'cancelled');
 create or replace function public.accept_response(response_id uuid) returns void language plpgsql security definer set search_path = public as $$
 declare target_post uuid;
+declare responder uuid;
+declare conversation uuid;
 begin
-  select post_id into target_post from public.responses where id = response_id and status = 'pending';
+  select post_id, user_id into target_post, responder from public.responses where id = response_id and status = 'pending';
   if target_post is null then raise exception 'Response is not pending'; end if;
   if not exists (select 1 from public.posts where id = target_post and author_id = auth.uid() and status = 'active') then raise exception 'Not allowed'; end if;
   update public.responses set status = 'rejected', updated_at = now() where post_id = target_post and status = 'pending' and id <> response_id;
   update public.responses set status = 'accepted', updated_at = now() where id = response_id;
   update public.posts set status = 'in_progress', updated_at = now() where id = target_post;
+  insert into public.conversations (post_id) values (target_post) on conflict (post_id) do update set updated_at = now() returning id into conversation;
+  insert into public.conversation_participants (conversation_id, user_id) values (conversation, auth.uid()), (conversation, responder) on conflict do nothing;
 end;
 $$;
 revoke all on function public.accept_response(uuid) from public;
