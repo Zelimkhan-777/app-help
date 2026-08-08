@@ -77,7 +77,7 @@ export function PostPage() {
               : "Завершить задачу"}
           </button>
         ) : null}
-        <ResponsePanel postId={post.id} isAuthor={post.authorName === "Вы"} postTitle={post.title} />
+        <ResponsePanel postId={post.id} isAuthor={post.authorName === "Вы"} postTitle={post.title} available={post.status === "active"} />
       </article>
     </section>
   );
