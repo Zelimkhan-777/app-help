@@ -82,11 +82,13 @@ export function NewPostPage() {
           <textarea
             required
             name="description"
+            minLength={10}
             maxLength={1000}
             rows={4}
             placeholder="Расскажите детали: когда, какая помощь нужна…"
             className="control resize-none"
           />
+          <p className="mt-1 text-xs font-normal text-[#78837c]">Минимум 10 символов.</p>
         </Field>
         <Field label="Категория">
           <select name="category" className="control">
