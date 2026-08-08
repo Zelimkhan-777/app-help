@@ -13,10 +13,12 @@ export function NewPostPage() {
   const [type, setType] = useState<PostType>("need");
   const [rewardType, setRewardType] = useState<RewardType>("free");
   const [photos, setPhotos] = useState<File[]>([]);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setSubmitError(null);
     const form = new FormData(event.currentTarget);
-    const post = await createPost.mutateAsync({
+    try { const post = await createPost.mutateAsync({
       title: String(form.get("title")),
       description: String(form.get("description")),
       type,
@@ -28,7 +30,7 @@ export function NewPostPage() {
         Date.now() + Number(form.get("expires")) * 36e5,
       ).toISOString(),
     });
-    navigate(`/posts/${post.id}`);
+    navigate(`/posts/${post.id}`); } catch (error) { setSubmitError(error instanceof Error ? error.message : 'Не удалось опубликовать задачу.') }
   };
   return (
     <section className="mx-auto max-w-2xl">
@@ -147,6 +149,7 @@ export function NewPostPage() {
             <option value="168">Неделю</option>
           </select>
         </Field>
+        {submitError && <p className="rounded-xl bg-[#fff2ef] p-3 text-sm text-[#92483c]">{submitError}</p>}
         <button
           disabled={createPost.isPending}
           className="w-full rounded-xl bg-[#245a42] py-3.5 font-semibold text-white disabled:opacity-60"
