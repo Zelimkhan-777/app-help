@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
 import { ErrorBoundary } from "./app/ErrorBoundary";
+import { AuthProvider } from "./features/auth/AuthProvider";
 import "./index.css";
 
 const queryClient = new QueryClient({
@@ -14,11 +15,11 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ErrorBoundary>
-    <QueryClientProvider client={queryClient}>
+    <AuthProvider><QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <App />
       </BrowserRouter>
-    </QueryClientProvider>
+    </QueryClientProvider></AuthProvider>
     </ErrorBoundary>
   </StrictMode>,
 );
