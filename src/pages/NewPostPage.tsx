@@ -31,7 +31,7 @@ export function NewPostPage() {
         Date.now() + Number(form.get("expires")) * 36e5,
       ).toISOString(),
     });
-    await uploadPostImages(post.id, photos); navigate(`/posts/${post.id}`); } catch (error) { setSubmitError(error instanceof Error ? error.message : 'Не удалось опубликовать задачу.') }
+    await uploadPostImages(post.id, photos); navigate(`/posts/${post.id}`); } catch (error) { const message = typeof error === 'object' && error !== null && 'message' in error ? String(error.message) : 'Не удалось опубликовать задачу.'; setSubmitError(message) }
   };
   return (
     <section className="mx-auto max-w-2xl">
