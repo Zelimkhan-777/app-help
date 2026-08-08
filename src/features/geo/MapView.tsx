@@ -1,0 +1,4 @@
+import { useEffect, useRef } from 'react'
+import * as maplibregl from 'maplibre-gl'
+import type { Post } from '../../entities/post/model'
+export function MapView({ posts }: { posts: Post[] }) { const container = useRef<HTMLDivElement>(null); useEffect(() => { if (!container.current) return; const map = new maplibregl.Map({ container: container.current, style: 'https://demotiles.maplibre.org/style.json', center: [37.617, 55.752], zoom: 11 }); posts.filter((post) => post.publicLatitude && post.publicLongitude).forEach((post) => new maplibregl.Marker({ color: '#245a42' }).setLngLat([post.publicLongitude!, post.publicLatitude!]).setPopup(new maplibregl.Popup({ offset: 20 }).setHTML(`<strong>${post.title}</strong><br/>${post.rewardType === 'paid' ? `${post.rewardAmount} ₽` : post.rewardType === 'free' ? 'Бесплатно' : 'Договоримся'}`)).addTo(map)); return () => map.remove() }, [posts]); return <div ref={container} className="min-h-[62vh] overflow-hidden rounded-3xl" /> }

@@ -1255,3 +1255,34 @@ MVP считается функционально готовым, если мо�
 Не усложняй backend без необходимости.
 
 Цель первой версии — получить небольшой, цельный и реально работающий продукт.
+
+После выполнения каждого этапа закоммитируй результат
+
+## Development workflow
+
+Work on only ONE requested development stage at a time.
+
+Do not automatically continue to the next stage.
+
+Before implementation:
+
+1. Inspect the existing codebase.
+2. Understand the current architecture.
+3. Write a short implementation plan.
+
+During implementation:
+
+- Preserve existing working functionality.
+- Do not perform unrelated refactoring.
+- Do not introduce technologies that are not required.
+- Do not change architecture without explaining why.
+
+After implementation:
+
+1. Run lint.
+2. Run TypeScript typecheck.
+3. Run tests if present.
+4. Run production build.
+5. Fix all errors introduced by the changes.
+6. Summarize what was implemented.
+7. Stop and wait for the next task.
